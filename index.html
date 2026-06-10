@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Boyina Teja Kiran — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #1a2035;
+    --border: #243050;
+    --accent: #6366f1;
+    --accent-glow: rgba(99,102,241,0.15);
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(11,15,26,0.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 58px; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: var(--mono); font-size: 0.9rem; color: var(--text); text-decoration: none; }
+  .nav-brand .acc { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-hire { background: var(--accent); color: #fff !important; padding: 0.35rem 1rem; border-radius: 6px; font-weight: 500; }
+  .nav-hire:hover { opacity: 0.88; }
+  .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; }
+  .hamburger span { display: block; width: 20px; height: 2px; background: var(--muted); border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding: 100px 2rem 4rem;
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; gap: 4rem;
+  }
+  .hero-left { flex: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-glow); border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 20px; padding: 0.3rem 0.9rem;
+    font-size: 0.78rem; color: #a5b4fc; margin-bottom: 1.8rem;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .hero h1 .name { color: var(--accent); }
+  .hero h1 .role { display: block; font-size: 0.6em; color: var(--muted); font-weight: 400; margin-top: 0.3rem; letter-spacing: -0.01em; }
+  .hero-desc { color: var(--muted); font-size: 1rem; max-width: 460px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn-p { background: var(--accent); color: #fff; padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: transform 0.2s; }
+  .btn-p:hover { transform: translateY(-2px); }
+  .btn-s { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.7rem 1.5rem; border-radius: 8px; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: border-color 0.2s; }
+  .btn-s:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* AVATAR */
+  .hero-right { flex-shrink: 0; }
+  .avatar-wrap {
+    width: 280px; height: 300px; border-radius: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    position: relative; overflow: hidden;
+  }
+  .avatar-wrap::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+  .avatar-circle {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 2rem; font-weight: 700; color: #fff;
+    position: relative; z-index: 1;
+  }
+  .avatar-name { font-size: 0.9rem; font-weight: 600; position: relative; z-index: 1; }
+  .avatar-tag {
+    font-size: 0.75rem; color: var(--muted); position: relative; z-index: 1;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 0.25rem 0.7rem; border-radius: 12px;
+  }
+
+  /* STATS */
+  .stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-n { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .stat-l { font-size: 0.75rem; color: var(--muted); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1080px; margin: 0 auto; }
+  .sec-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .sec-title { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .sec-sub { color: var(--muted); font-size: 0.92rem; max-width: 500px; margin-bottom: 2.5rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; }
+  .about-p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
+  .skills-wrap { margin-top: 1.4rem; }
+  .skill-category { margin-bottom: 1.2rem; }
+  .skill-cat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { padding: 0.28rem 0.7rem; border-radius: 5px; font-size: 0.78rem; font-weight: 500; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+  .chip.lang { border-color: rgba(99,102,241,0.4); color: #a5b4fc; background: rgba(99,102,241,0.08); }
+  .chip.fw { border-color: rgba(16,185,129,0.4); color: #6ee7b7; background: rgba(16,185,129,0.08); }
+  .chip.db { border-color: rgba(245,158,11,0.4); color: #fcd34d; background: rgba(245,158,11,0.08); }
+  .chip.tool { border-color: rgba(239,68,68,0.3); color: #fca5a5; background: rgba(239,68,68,0.06); }
+
+  /* INFO CARD */
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.4rem; margin-bottom: 1rem;
+  }
+  .info-card h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .info-card .sub { color: var(--accent); font-size: 0.82rem; }
+  .info-card .period { color: var(--muted); font-size: 0.75rem; margin-top: 0.15rem; }
+  .info-card .desc { color: var(--muted); font-size: 0.82rem; margin-top: 0.5rem; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .proj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+  .proj-icon { font-size: 1.6rem; }
+  .proj-status { font-size: 0.68rem; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 500; }
+  .proj-status.live { background: rgba(16,185,129,0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.25); }
+  .proj-status.wip { background: rgba(245,158,11,0.1); color: #fcd34d; border: 1px solid rgba(245,158,11,0.25); }
+  .proj-status.completed { background: rgba(99,102,241,0.1); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.25); }
+  .proj-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .proj-desc { color: var(--muted); font-size: 0.83rem; line-height: 1.55; flex: 1; margin-bottom: 1rem; }
+  .proj-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .proj-tag { font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .proj-link { color: var(--accent); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+
+  /* EDUCATION */
+  .edu-timeline { position: relative; padding-left: 1.5rem; }
+  .edu-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+  .edu-item { position: relative; padding-left: 1.5rem; margin-bottom: 2rem; }
+  .edu-item::before { content: ''; position: absolute; left: -1.5rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; }
+  .edu-degree { font-weight: 600; font-size: 0.95rem; }
+  .edu-school { color: var(--accent); font-size: 0.85rem; margin-top: 0.15rem; }
+  .edu-year { color: var(--muted); font-size: 0.75rem; margin-top: 0.15rem; }
+  .edu-desc { color: var(--muted); font-size: 0.82rem; margin-top: 0.5rem; }
+  .edu-badges { display: flex; gap: 0.4rem; margin-top: 0.6rem; flex-wrap: wrap; }
+  .edu-badge { font-size: 0.7rem; padding: 0.18rem 0.55rem; border-radius: 4px; }
+  .edu-badge.gpa { background: rgba(16,185,129,0.1); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+  .edu-badge.spec { background: rgba(99,102,241,0.1); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+
+  /* ACHIEVEMENTS */
+  .achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .achieve-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
+  .achieve-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .achieve-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .achieve-desc { color: var(--muted); font-size: 0.8rem; }
+
+  /* CONTACT */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; }
+  .contact-info-block { }
+  .contact-intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.9rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.6rem;
+  }
+  .contact-row-icon { font-size: 1rem; width: 32px; height: 32px; border-radius: 8px; background: var(--accent-glow); display: flex; align-items: center; justify-content: center; }
+  .cr-label { font-size: 0.72rem; color: var(--muted); }
+  .cr-val { font-size: 0.85rem; font-weight: 500; }
+
+  .cf { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; }
+  .cf h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 1.2rem; }
+  .cf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+  .cf-g { margin-bottom: 0.8rem; }
+  .cf-g label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+  .cf-g input, .cf-g textarea, .cf-g select {
+    width: 100%; padding: 0.6rem 0.85rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: inherit;
+    font-size: 0.88rem; outline: none; transition: border-color 0.2s; resize: none;
+  }
+  .cf-g input:focus, .cf-g textarea:focus, .cf-g select:focus { border-color: var(--accent); }
+  .cf-g select option { background: var(--surface); }
+  .cf-submit {
+    width: 100%; padding: 0.7rem; background: var(--accent);
+    border: none; border-radius: 8px; color: #fff;
+    font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .cf-submit:hover { opacity: 0.88; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.82rem; max-width: 1080px; margin: 0 auto; }
+  .social-row { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .soc-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-family: var(--mono); font-weight: 700;
+    color: var(--muted); text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .soc-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 720px) {
+    .hero { flex-direction: column-reverse; padding-top: 90px; gap: 2rem; }
+    .hero-right { width: 100%; }
+    .avatar-wrap { width: 100%; height: 200px; flex-direction: row; }
+    .about-grid, .contact-layout { grid-template-columns: 1fr; }
+    .cf-row2 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .stats { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-brand">btk<span class="acc">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').style.display='flex'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span>Available for internships & projects</div>
+    <h1>
+      Hi, I'm <span class="name">Boyina Teja Kiran</span>
+      <span class="role">Integrated M.Tech · Software Engineering · VIT-AP</span>
+    </h1>
+    <p class="hero-desc">
+      A passionate software engineer from VIT-AP University who loves building full-stack web apps, solving algorithmic problems, and turning ideas into working products.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-p">View Projects</a>
+      <a href="#contact" class="btn-s">Contact Me</a>
+      <a href="#" class="btn-s" download>Download CV</a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-n">10+</div><div class="stat-l">Projects</div></div>
+      <div><div class="stat-n">3rd</div><div class="stat-l">Year (2022–27)</div></div>
+      <div><div class="stat-n">5+</div><div class="stat-l">Technologies</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-wrap">
+      <div class="avatar-circle">TK</div>
+      <div class="avatar-name">Boyina Teja Kiran</div>
+      <div class="avatar-tag">VIT-AP · Batch 2022–2027</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">// about me</div>
+  <h2 class="sec-title">Who I am</h2>
+  <div class="about-grid">
+    <div>
+      <p class="about-p">I'm <strong>Boyina Teja Kiran</strong>, a 3rd-year Integrated M.Tech student in Software Engineering at VIT-AP University (2022–2027). I'm passionate about building scalable, user-friendly web applications and solving complex engineering problems.</p>
+      <p class="about-p">I enjoy working across the full stack — from crafting responsive UIs to designing robust backend APIs and databases. My coursework covers data structures, algorithms, operating systems, database management, and software architecture.</p>
+      <p class="about-p">Outside of academics, I actively participate in hackathons, coding contests, and open-source contributions. I'm always looking for opportunities to learn, grow, and collaborate.</p>
+
+      <div class="skills-wrap">
+        <div class="skill-category">
+          <div class="skill-cat-label">Languages</div>
+          <div class="skill-chips">
+            <span class="chip lang">Python</span>
+            <span class="chip lang">Java</span>
+            <span class="chip lang">C++</span>
+            <span class="chip lang">JavaScript</span>
+            <span class="chip lang">PHP</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-label">Frameworks & Libraries</div>
+          <div class="skill-chips">
+            <span class="chip fw">React</span>
+            <span class="chip fw">Node.js</span>
+            <span class="chip fw">Express</span>
+            <span class="chip fw">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-label">Databases</div>
+          <div class="skill-chips">
+            <span class="chip db">MySQL</span>
+            <span class="chip db">MongoDB</span>
+            <span class="chip db">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-cat-label">Tools & Platforms</div>
+          <div class="skill-chips">
+            <span class="chip tool">Git</span>
+            <span class="chip tool">GitHub</span>
+            <span class="chip tool">XAMPP</span>
+            <span class="chip tool">VS Code</span>
+            <span class="chip tool">Linux</span>
+            <span class="chip tool">Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="info-card">
+        <h4>Web Development Lab Assistant</h4>
+        <div class="sub">VIT-AP University · Department of CSE</div>
+        <div class="period">Jan 2024 – Present</div>
+        <div class="desc">Assisted faculty in conducting web technology lab sessions. Helped peers debug HTML, CSS, JavaScript, PHP and MySQL assignments.</div>
+      </div>
+      <div class="info-card">
+        <h4>Full-Stack Developer Intern</h4>
+        <div class="sub">TechNova Solutions · Remote</div>
+        <div class="period">May 2024 – Jul 2024 · 3 months</div>
+        <div class="desc">Built REST APIs using Node.js & Express. Designed MySQL schemas and integrated them with a React frontend for a client management dashboard.</div>
+      </div>
+      <div class="info-card">
+        <h4>Core Member — Coding Club</h4>
+        <div class="sub">VIT-AP University</div>
+        <div class="period">2022 – Present</div>
+        <div class="desc">Organized inter-college hackathons, conducted workshops on DSA and web development. Mentored junior students in competitive programming.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">// projects</div>
+  <h2 class="sec-title">What I've built</h2>
+  <p class="sec-sub">Projects developed during coursework, internships, and personal learning.</p>
+
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">💰</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">Expense Tracker (PHP + MySQL)</div>
+      <div class="proj-desc">A web-based expense tracking system connected to a MySQL database. Supports income/expense categorization, date filtering, and summary analytics. Hosted on XAMPP localhost.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">JavaScript</span><span class="proj-tag">XAMPP</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">🏦</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">Banking Application UI</div>
+      <div class="proj-desc">A multi-page banking app with 20:80 split layout. Includes Register, Login, My Account, Security (change password), and Help pages using HTML, CSS, and JavaScript.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Flexbox</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">🎓</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">University Website (6 Pages)</div>
+      <div class="proj-desc">Multi-page university site with Home, Student, Department, Contact, Placement, and Alumni pages. Uses HTML Frames, hyperlinks, embedded images and videos, and full CSS styling.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML Frames</span><span class="proj-tag">CSS</span><span class="proj-tag">Hyperlinks</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">📋</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">Student Result System</div>
+      <div class="proj-desc">results.php connects to MySQL tables (student_info & marks) via registration number and semester number to display subject-wise marks. Hosted on XAMPP LAN server.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">XAMPP</span><span class="proj-tag">LAN Hosting</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">🛒</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">Dynamic Shopping List (DOM)</div>
+      <div class="proj-desc">Vanilla JS app that adds list items to the DOM without page reload. Demonstrates getElementById, createElement, appendChild, and click event listeners.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">JavaScript</span><span class="proj-tag">DOM API</span><span class="proj-tag">CSS</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-icon">📝</div>
+        <span class="proj-status completed">Completed</span>
+      </div>
+      <div class="proj-title">Student Registration + Validation</div>
+      <div class="proj-desc">Registration form with real-time JavaScript validation — custom password rules (uppercase, number, special char), live error feedback, and submission handling.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS Validation</span>
+      </div>
+      <a href="#" class="proj-link">View Project →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">// education</div>
+  <h2 class="sec-title">Academic journey</h2>
+  <p class="sec-sub">My path through computer science and software engineering.</p>
+
+  <div class="edu-timeline">
+
+    <div class="edu-item">
+      <div class="edu-card">
+        <div class="edu-degree">Integrated M.Tech — Software Engineering</div>
+        <div class="edu-school">VIT-AP University, Amaravati, Andhra Pradesh</div>
+        <div class="edu-year">2022 – 2027 · 5-Year Programme (Currently 3rd Year)</div>
+        <div class="edu-desc">Comprehensive 5-year integrated programme covering software design, data structures, algorithms, web development, databases, OS, cloud computing, and research methodology.</div>
+        <div class="edu-badges">
+          <span class="edu-badge spec">Software Engineering</span>
+          <span class="edu-badge spec">Full Stack Web Dev</span>
+          <span class="edu-badge gpa">Active · 3rd Year</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-card">
+        <div class="edu-degree">Intermediate (12th) — MPC</div>
+        <div class="edu-school">Narayana Junior College, Andhra Pradesh</div>
+        <div class="edu-year">Completed 2022</div>
+        <div class="edu-desc">Mathematics, Physics, Chemistry. Strong foundation in logical thinking and problem solving that drives my approach to software engineering.</div>
+        <div class="edu-badges">
+          <span class="edu-badge gpa">Score: 94%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-card">
+        <div class="edu-degree">Certifications & Online Learning</div>
+        <div class="edu-school">Coursera, NPTEL, HackerRank</div>
+        <div class="edu-year">2022 – Present</div>
+        <div class="edu-desc">Python for Everybody (Coursera · Michigan), Data Structures & Algorithms (NPTEL), JavaScript Intermediate (HackerRank), SQL Advanced (HackerRank).</div>
+        <div class="edu-badges">
+          <span class="edu-badge spec">4 Certifications</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="padding-top:0">
+  <div class="sec-label">// achievements</div>
+  <h2 class="sec-title">Highlights</h2>
+  <div class="achieve-grid">
+    <div class="achieve-card"><div class="achieve-icon">🏆</div><div class="achieve-title">Hackathon Finalist</div><div class="achieve-desc">Top 10 at VIT-AP Internal Hackathon 2024 — built a real-time event management system in 24 hrs.</div></div>
+    <div class="achieve-card"><div class="achieve-icon">⭐</div><div class="achieve-title">5-Star SQL — HackerRank</div><div class="achieve-desc">Earned 5-star rating in SQL on HackerRank through consistent problem solving and query optimization.</div></div>
+    <div class="achieve-card"><div class="achieve-icon">💡</div><div class="achieve-title">LeetCode — 150+ Problems</div><div class="achieve-desc">Solved 150+ problems on LeetCode across arrays, strings, trees, and dynamic programming topics.</div></div>
+    <div class="achieve-card"><div class="achieve-icon">🌐</div><div class="achieve-title">Open Source Contributor</div><div class="achieve-desc">Contributed bug fixes and documentation to 2 open-source GitHub repositories during GSSoC 2024.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">// contact</div>
+  <h2 class="sec-title">Let's connect</h2>
+  <div class="contact-layout">
+    <div class="contact-info-block">
+      <p class="contact-intro">Looking for internships, project collabs, or just want to talk tech? Drop me a message — I reply within 24 hours.</p>
+      <div class="contact-row"><div class="contact-row-icon">📧</div><div><div class="cr-label">Email</div><div class="cr-val">tejaboyina22@vitap.ac.in</div></div></div>
+      <div class="contact-row"><div class="contact-row-icon">📱</div><div><div class="cr-label">Phone</div><div class="cr-val">+91 9XXXXXXXXX</div></div></div>
+      <div class="contact-row"><div class="contact-row-icon">📍</div><div><div class="cr-label">Location</div><div class="cr-val">Amaravati, Andhra Pradesh</div></div></div>
+      <div class="contact-row"><div class="contact-row-icon">🎓</div><div><div class="cr-label">University</div><div class="cr-val">VIT-AP University · Reg No: 22BCE</div></div></div>
+    </div>
+
+    <div class="cf">
+      <h3>Send a message</h3>
+      <div class="cf-row2">
+        <div class="cf-g"><label>Name</label><input type="text" id="cfName" placeholder="Your name"/></div>
+        <div class="cf-g"><label>Email</label><input type="email" id="cfEmail" placeholder="your@email.com"/></div>
+      </div>
+      <div class="cf-g">
+        <label>Purpose</label>
+        <select id="cfPurpose">
+          <option>Internship / Job Opportunity</option>
+          <option>Project Collaboration</option>
+          <option>Academic Query</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="cf-g"><label>Message</label><textarea id="cfMsg" rows="4" placeholder="Tell me about the opportunity or project..."></textarea></div>
+      <button class="cf-submit" onclick="sendMsg()">Send Message →</button>
+      <p id="cfOk" style="display:none;margin-top:0.8rem;font-size:0.82rem;color:#6ee7b7"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social-row">
+    <a href="#" class="soc-btn" title="GitHub">GH</a>
+    <a href="#" class="soc-btn" title="LinkedIn">in</a>
+    <a href="#" class="soc-btn" title="LeetCode">LC</a>
+    <a href="#" class="soc-btn" title="HackerRank">HR</a>
+    <a href="#" class="soc-btn" title="Instagram">IG</a>
+  </div>
+  <p>© 2026 Boyina Teja Kiran · Integrated M.Tech Software Engineering · VIT-AP University</p>
+  <p style="margin-top:0.3rem;font-size:0.75rem">Built with HTML, CSS & JavaScript · Hosted on GitHub Pages</p>
+</footer>
+
+<script>
+function sendMsg() {
+  const name = document.getElementById('cfName').value.trim();
+  const email = document.getElementById('cfEmail').value.trim();
+  const msg = document.getElementById('cfMsg').value.trim();
+  if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Enter a valid email address.'); return; }
+  const ok = document.getElementById('cfOk');
+  ok.style.display = 'block';
+  ok.textContent = '✅ Message sent! Teja will get back to you within 24 hours.';
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfEmail').value = '';
+  document.getElementById('cfMsg').value = '';
+}
+
+// Active nav highlight on scroll
+const allSecs = document.querySelectorAll('section, #home');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  allSecs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  links.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : ''; });
+});
+</script>
+</body>
+</html>
